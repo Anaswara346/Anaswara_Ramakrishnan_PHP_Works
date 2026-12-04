@@ -7,7 +7,7 @@
     <div class="events-page-header">
 
         <div>
-            <span class="page-eyebrow">Gatherly</span>
+            <!-- <span class="page-eyebrow">Evora</span> -->
             <h1>Discover Events</h1>
             <p>Explore upcoming events and find something worth attending.</p>
         </div>

@@ -9,7 +9,7 @@
 
             <div class="footer-container">
                 <p>
-                    &copy; <?= date('Y') ?> Gatherly.
+                    &copy; <?= date('Y') ?> Evora.
                     All rights reserved.
                 </p>
             </div>

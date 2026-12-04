@@ -6,6 +6,8 @@ require_once __DIR__ . '/../app/Controllers/AuthController.php';
 require_once __DIR__ . '/../app/Controllers/DashboardController.php';
 require_once __DIR__ . '/../app/Controllers/CategoryController.php';
 require_once __DIR__ . '/../app/Controllers/NotificationController.php';
+require_once __DIR__ . '/../app/Controllers/AccountController.php';
+require_once __DIR__ . '/../app/Controllers/AttendanceController.php';
 
 $router->get('/', function() {
     $controller = new HomeController();
@@ -96,6 +98,22 @@ $router->post('/login', function () {
 
 });
 
+// Account profile and password management
+$router->get('/profile', function () {
+    $controller = new AccountController();
+    $controller->profile();
+});
+
+$router->post('/profile/update', function () {
+    $controller = new AccountController();
+    $controller->updateProfile();
+});
+
+$router->post('/profile/change-password', function () {
+    $controller = new AccountController();
+    $controller->changePassword();
+});
+
 // Participant dashboard
 $router->get('/dashboard', function () {
 
@@ -130,6 +148,11 @@ $router->post('/events/register', function () {
 
     $controller->register((int) $eventId);
 
+});
+
+$router->get('/my-tickets/view', function () {
+    $controller = new DashboardController();
+    $controller->viewTicket();
 });
 
 $router->get('/my-registrations', function () {
@@ -205,3 +228,33 @@ $router->post('/notifications/read-all', function () {
     $controller = new NotificationController();
     $controller->markAllAsRead();
 });
+
+// QR Attendance management
+
+$router->get('/admin/attendance', function () {
+    $controller = new AttendanceController();
+    $controller->manage();
+});
+
+$router->post('/admin/attendance/generate', function () {
+    $controller = new AttendanceController();
+    $controller->generateQR();
+});
+
+$router->post('/admin/attendance/activate', function () {
+    $controller = new AttendanceController();
+    $controller->activate();
+});
+
+$router->post('/admin/attendance/deactivate', function() {
+    $controller = new AttendanceController();
+    $controller->deactivate();
+});
+
+
+// scan route
+$router->get('/attendance/scan', function () {
+    $controller = new AttendanceController();
+    $controller->scan();
+});
+

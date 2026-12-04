@@ -60,33 +60,36 @@ $isAdmin = $isLoggedIn && $_SESSION['user_role'] === 'admin';
                 <span>EVORA</span>
             </a>
 
-            <?php if (!$isAdmin): ?>
+            
+        <?php if (!$isAdmin): ?>
 
-                <nav class="public-nav">
+            <nav class="public-nav">
+
+                <?php if ($isLoggedIn): ?>
+
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/events">Events</a>
+                    <a href="/profile">My Profile</a>
+
+                    <form action="/logout" method="POST" class="logout-form">
+                        <button type="submit" class="logout-btn">
+                            Logout
+                        </button>
+                    </form>
+
+                <?php else: ?>
 
                     <a href="/">Home</a>
-                    <a href="/events">Events</a>
+                    <!-- <a href="/events">Events</a> -->
+                    <a href="/login">Login</a>
+                    <a href="/register" class="nav-register">Get Started</a>
 
-                    <?php if ($isLoggedIn): ?>
+                <?php endif; ?>
 
-                        <a href="/dashboard">Dashboard</a>
+            </nav>
 
-                        <form action="/logout" method="POST" class="logout-form">
-                            <button type="submit" class="logout-btn">
-                                Logout
-                            </button>
-                        </form>
+        <?php endif; ?>
 
-                    <?php else: ?>
-
-                        <a href="/login">Login</a>
-                        <a href="/register" class="nav-register">Get Started</a>
-
-                    <?php endif; ?>
-
-                </nav>
-
-            <?php endif; ?>
 
         </div>
 
@@ -127,6 +130,11 @@ $isAdmin = $isLoggedIn && $_SESSION['user_role'] === 'admin';
                     <a href="/admin/event-statistics">
                         <span class="nav-icon">▥</span>
                         Event Statistics
+                    </a>
+
+                    <a href="/profile">
+                        <span class="nav-icon">◉</span>
+                        My Profile
                     </a>
 
                 </nav>

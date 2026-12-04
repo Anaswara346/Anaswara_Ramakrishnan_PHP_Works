@@ -388,7 +388,7 @@
                     <th>Booked Seats</th>
                     <th>Available Seats</th>
                     <th>Occupancy</th>
-                    <th>Action</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -476,13 +476,23 @@
 
                             </td>
 
-                            <td>
+                        <td>
+                            <div class="event-actions">
+
                                 <a
                                     href="/events/edit?id=<?= (int) $event['event_id'] ?>"
                                     class="btn btn-edit">
                                     Edit
                                 </a>
-                            </td>
+
+                                <a
+                                    href="/admin/attendance?event_id=<?= (int) $event['event_id'] ?>"
+                                    class="btn btn-view">
+                                    Manage Attendance
+                                </a>
+
+                            </div>
+                        </td>
 
                         </tr>
 

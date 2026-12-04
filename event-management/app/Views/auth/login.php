@@ -4,7 +4,7 @@
 
     <h1>Login</h1>
 
-    <p>Login to your Gatherly account.</p>
+    <p>Login to your Evora account.</p>
 
     <?php if (isset($_SESSION['success'])): ?>
 

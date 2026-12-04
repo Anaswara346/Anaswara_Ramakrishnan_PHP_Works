@@ -54,4 +54,86 @@ class User
 
         return $stmt->fetch();
     }
+
+    public function getUserById($userId)
+    {
+        $sql = "SELECT user_id, name, email, role, created_at
+                FROM users
+                WHERE user_id = :user_id";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            ':user_id' => $userId
+        ]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function emailInUseByAnotherUser($email, $userId)
+    {
+        $sql = "SELECT 1
+                FROM users
+                WHERE LOWER(email) = LOWER(:email)
+                AND user_id <> :user_id
+                LIMIT 1";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            ':email' => $email,
+            ':user_id' => $userId
+        ]);
+
+        return (bool) $stmt->fetchColumn();
+    }
+
+    public function updateProfile($userId, $name, $email)
+    {
+        $sql = "UPDATE users
+                SET name = :name,
+                    email = :email
+                WHERE user_id = :user_id";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([
+            ':name' => $name,
+            ':email' => $email,
+            ':user_id' => $userId
+        ]);
+
+        return $stmt->rowCount() === 1;
+    }
+
+    public function changePassword($userId, $currentPassword, $newPassword)
+    {
+        $sql = "SELECT password
+                FROM users
+                WHERE user_id = :user_id";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            ':user_id' => $userId
+        ]);
+
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$user || !password_verify($currentPassword, $user['password'])) {
+            return false;
+        }
+
+        $sql = "UPDATE users
+                SET password = :new_password
+                WHERE user_id = :user_id
+                AND password = :current_password";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([
+            ':new_password' => password_hash($newPassword, PASSWORD_DEFAULT),
+            ':user_id' => $userId,
+            ':current_password' => $user['password']
+        ]);
+
+        return $stmt->rowCount() === 1;
+    }
 }

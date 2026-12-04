@@ -14,7 +14,7 @@
         manage bookings and track attendance.
     </p>
 
-    <a href="/events" class="btn">Explore Events</a>
+    <!-- <a href="/events" class="btn">Explore Events</a> -->
 
 </section>
 

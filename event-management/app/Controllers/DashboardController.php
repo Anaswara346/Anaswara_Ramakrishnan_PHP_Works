@@ -65,6 +65,27 @@ class DashboardController
         require_once __DIR__ . '/../Views/dashboard/admin.php';
     }
 
+    // public function myRegistrations()
+    // {
+    //     if (!isset($_SESSION['user_id'])) {
+    //         header('Location: /login');
+    //         exit;
+    //     }
+
+    //     if ($_SESSION['user_role'] !== 'participant') {
+    //         header('Location: /admin/dashboard');
+    //         exit;
+    //     }
+
+    //     $registrationModel = new Registration();
+
+    //     $registrations = $registrationModel->getUserRegistrations(
+    //         $_SESSION['user_id']
+    //     );
+
+    //     require_once __DIR__ . '/../Views/dashboard/my-registrations.php';
+    // }
+
     public function myRegistrations()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -83,7 +104,22 @@ class DashboardController
             $_SESSION['user_id']
         );
 
-        require_once __DIR__ . '/../Views/dashboard/my-registrations.php';
+        // Registration summary
+        $registrationSummary = [
+            'total' => count($registrations),
+            'confirmed' => 0,
+            'pending' => 0,
+            'cancelled' => 0
+        ];
+
+        foreach ($registrations as $registration) {
+            $status = $registration['booking_status'];
+
+            if (isset($registrationSummary[$status])) {
+                $registrationSummary[$status]++;
+            }
+        }
+        require_once __DIR__. '/../Views/dashboard/my-registrations.php';
     }
 
     public function registrations()
@@ -273,6 +309,44 @@ class DashboardController
         require_once __DIR__ . '/../Views/dashboard/event-statistics.php';
     }
 
+    public function viewTicket()
+    {
+        // Check whether the user is logged in
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: /login');
+            exit;
+        }
+        // Only participants can view tickets
+        if ($_SESSION['user_role'] !== 'participant') {
+            header('Location: /admin/dashboard');
+            exit;
+        }
 
+        // Get registration ID from Url
+        $registrationId = (int) ($_GET['id'] ?? 0);
+
+        if ($registrationId <= 0) {
+            $_SESSION['error'] = "Invalid ticket ID";
+            header('Location: /my-registrations');
+            exit;
+        }
+
+        $registrationModel = new Registration();
+
+        // Retrieve ticket details for the logged-in participant
+
+        $ticket = $registrationModel->getTicketDetails(
+            $registrationId,
+            $_SESSION['user_id']
+        );
+
+        if (!$ticket) {
+            $_SESSION['error'] = "Ticket not found or registration is not confirmed";
+            header('Location: /my-registrations');
+            exit;
+        }
+        // Load ticket view
+        require_once __DIR__ . '/../Views/dashboard/view-ticket.php';
+    }
 
 }

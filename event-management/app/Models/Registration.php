@@ -143,6 +143,44 @@ class Registration
 
         return $stmt->fetchAll();
     }
+
+
+    // Get ticket details for the confirmed registration
+    public function getTicketDetails($registrationId, $userId)
+    {
+        $sql = "SELECT
+                    r.registration_id,
+                    r.booking_status,
+                    r.attendance_status,
+                    r.registered_at,
+                    u.name AS participant_name,
+                    u.email AS participant_email,
+                    e.event_id,
+                    e.event_name,
+                    e.description,
+                    e.event_date,
+                    e.start_time,
+                    e.end_time,
+                    e.venue
+                FROM registrations r
+                INNER JOIN users u
+                    ON r.user_id = u.user_id
+                INNER JOIN events e
+                    ON r.event_id = e.event_id
+                WHERE r.registration_id = :registration_id
+                AND r.user_id = :user_id
+                AND r.booking_status = 'confirmed'";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([
+            ':registration_id' => $registrationId,
+            ':user_id' => $userId
+        ]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
     
     // To view all event registrations
 
