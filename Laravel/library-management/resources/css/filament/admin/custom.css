@@ -1,0 +1,17 @@
+.fi-sidebar {
+    width: 220px !important;
+}
+
+.fi-main {
+    margin-inline-start: 220px !important;
+}
+
+@media (max-width: 767px) {
+    .fi-sidebar {
+        width: auto !important;
+    }
+
+    .fi-main {
+        margin-inline-start: 0 !important;
+    }
+}
